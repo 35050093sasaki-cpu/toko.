@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生徒会 全体会</title>
+<style>
+:root{--bg:#f4f5f7;--sheet:#fff;--raised:#fff;--inset:#f0f1f4;--text:#14171f;--sub:#5b6270;--line:#e3e5ea;--accent:#2563eb;--accent-soft:#e6eeff;--ok:#15803d;--ok-bg:#e3f4e8;--warn:#a16207;--warn-bg:#fdf1d6;--err:#b91c1c;--err-bg:#fbe4e4;--info:#1d4ed8;--info-bg:#e3ecfd;--neutral-bg:#eceef2}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--sheet:#171a21;--raised:#1d212a;--inset:#242934;--text:#eceef3;--sub:#9aa2b1;--line:#2a2f3a;--accent:#6d9bff;--accent-soft:#1c2a4a;--ok:#6fd08c;--ok-bg:#16301f;--warn:#e7b94f;--warn-bg:#352b12;--err:#f08080;--err-bg:#3a1a1a;--info:#8fb2ff;--info-bg:#1c2a4a;--neutral-bg:#262b36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+a{color:var(--accent)}
+nav{position:sticky;top:0;z-index:5;background:var(--sheet);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--sub);white-space:nowrap;font-weight:500}
+nav a.on{background:var(--accent-soft);color:var(--accent)}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:24px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:4px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px}
+.hero{border:2px solid var(--text);padding:20px}
+.sub{color:var(--sub);font-size:13px}
+.btn{font:inherit;border:1px solid var(--line);background:var(--raised);color:var(--text);padding:7px 14px;border-radius:8px;cursor:pointer}
+.btn.p{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.t{border-color:transparent;background:transparent}
+.btn:hover{filter:brightness(.96)}
+.list{background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.row:last-child{border:0}a.row:hover{background:var(--inset)}
+.row .grow{flex:1;min-width:0}.row .t{font-weight:500}
+.av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--neutral-bg);color:var(--sub);white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-err{background:var(--err-bg);color:var(--err)}.b-info{background:var(--info-bg);color:var(--info)}
+.bar{height:8px;background:var(--inset);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;padding:0}
+.stats div{padding:14px 16px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats b{display:block;font-size:24px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.board{grid-template-columns:1fr}}
+.col{background:var(--inset);border-radius:12px;padding:10px;min-height:80px}
+.col h3{margin:2px 4px 8px;font-size:14px}
+.tk{background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:block;color:inherit;text-decoration:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal span,.cal button{padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;min-height:48px}
+.cal .wd{font-size:12px;color:var(--sub);min-height:0}
+.cal button.hit{cursor:pointer}.cal button.hit:hover{background:var(--inset)}.cal button.sel{background:var(--accent-soft)}
+.cal .dot{display:block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:2px auto 0}
+.cal .today{color:var(--accent);font-weight:700}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}.dl dt{color:var(--sub)}.dl dd{margin:0}
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+input,select,textarea{font:inherit;color:var(--text);background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.filters input{flex:1;min-width:160px;width:auto}.filters select{width:auto}
+table{width:100%;border-collapse:collapse;background:var(--raised);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--sub);font-weight:500}
+tr.click{cursor:pointer}tr.click:hover{background:var(--inset)}.scroll{overflow-x:auto}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--text);padding:20px;width:min(460px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block;margin:12px 0 4px;font-size:13px;color:var(--sub)}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.foot .del{margin-right:auto;color:var(--err)}
+.empty{text-align:center;color:var(--sub);padding:32px 16px}
+.seg{display:flex;gap:4px;align-items:center}
+.note{font-size:12px;color:var(--sub);text-align:center;margin-top:32px}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+/* ===== データ(ブラウザの localStorage に保存。サンプルは初回のみ) ===== */
+const KEY = "seitokai-v1";
+const TODAY = new Date().toISOString().slice(0, 10);
+const KINDS = ["スプレッドシート", "ドキュメント", "スライド", "PDF", "その他"];
+const STATUSES = ["出席", "遅刻", "欠席"];
+const TSTAT = ["未着手", "進行中", "完了"];
+const SEED = {
+  members: [
+    { id: "m1", name: "佐藤 結衣", role: "生徒会長", grade: "3", className: "3年A組" },
+    { id: "m2", name: "高橋 蓮", role: "副会長", grade: "3", className: "3年C組" },
+    { id: "m3", name: "田中 陽菜", role: "書記", grade: "2", className: "2年B組" },
+    { id: "m4", name: "伊藤 颯太", role: "会計", grade: "2", className: "2年D組" }
+  ],
+  meetings: [
+    { id: "mt1", title: "第1回 全体会", date: TODAY, startTime: "16:10", endTime: "16:50", location: "視聴覚室", agenda: "自己紹介\n今学期の活動計画\n担当の割り振り" }
+  ],
+  attendance: [{ id: "a1", meetingId: "mt1", memberId: "m1", status: "出席", note: "" }],
+  tasks: [
+    { id: "t1", title: "活動計画の下書き", description: "今学期の計画案を作る", memberId: "m2", meetingId: "mt1", dueDate: TODAY, status: "未着手" }
+  ],
+  resources: [
+    { id: "r1", title: "生徒会 名簿", kind: "スプレッドシート", url: "https://docs.google.com/spreadsheets/", description: "メンバーの連絡先", ownerId: "m3", updatedAt: TODAY }
+  ]
+};
+let db;
+try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!db) db = JSON.parse(JSON.stringify(SEED));
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+/* ===== 便利関数 ===== */
+const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const WD = ["日", "月", "火", "水", "木", "金", "土"];
+const d0 = (s) => new Date(s + "T00:00:00");
+const fmt = (s) => { if (!s) return ""; const d = d0(s); return `${d.getMonth() + 1}月${d.getDate()}日(${WD[d.getDay()]})`; };
+const byId = (t, id) => db[t].find((x) => x.id === id);
+const sortedMeetings = () => [...db.meetings].sort((a, b) => a.date.localeCompare(b.date));
+const nextMeeting = () => { const s = sortedMeetings(); return s.find((m) => m.date >= TODAY) || s[s.length - 1]; };
+const TONE = { 出席: "b-ok", 遅刻: "b-warn", 欠席: "b-err", 未記録: "", 未着手: "", 進行中: "b-info", 完了: "b-ok" };
+const badge = (t) => `<span class="badge ${TONE[t] || ""}">${h(t)}</span>`;
+const ini = (n) => h((n || "?").replace(/\s/g, "").slice(0, 2));
+const head = (title, actions = "", crumb = "") =>
+  `<div class="head"><div>${crumb ? `<div class="crumb">${crumb}</div>` : ""}<h1>${h(title)}</h1></div><div>${actions}</div></div>`;
+const empty = (t) => `<div class="empty">${h(t)}</div>`;
+
+/* ===== フォーム(ダイアログ) ===== */
+function openForm(title, fields, values, onSave, onDelete) {
+  const dlg = document.getElementById("dlg");
+  const inputs = fields.map((f) => {
+    const v = values[f.key] ?? "";
+    let el;
+    if (f.type === "textarea") el = `<textarea name="${f.key}" rows="4">${h(v)}</textarea>`;
+    else if (f.type === "select")
+      el = `<select name="${f.key}">${f.options.map(([val, label]) => `<option value="${h(val)}" ${val === v ? "selected" : ""}>${h(label)}</option>`).join("")}</select>`;
+    else el = `<input name="${f.key}" type="${f.type || "text"}" value="${h(v)}" placeholder="${h(f.ph || "")}" ${f.req ? "required" : ""}>`;
+    return `<label>${h(f.label)}</label>${el}`;
+  }).join("");
+  dlg.innerHTML = `<form method="dialog"><h1 style="font-size:18px">${h(title)}</h1>${inputs}
+    <div class="foot">${onDelete ? '<button type="button" class="btn t del" data-d="del">削除</button>' : ""}
+    <button type="button" class="btn" data-d="cancel">キャンセル</button><button class="btn p" value="ok">保存</button></div></form>`;
+  const form = dlg.querySelector("form");
+  dlg.querySelector('[data-d="cancel"]').onclick = () => dlg.close();
+  if (onDelete) dlg.querySelector('[data-d="del"]').onclick = () => { if (confirm("削除しますか?")) { onDelete(); dlg.close(); render(); } };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    onSave(data);
+    dlg.close();
+    render();
+  };
+  dlg.showModal();
+}
+const opt = (list, label) => [["", "選択してください"], ...list.map((x) => [x.id, label(x)])];
+
+const memberForm = (m) => openForm(m ? "メンバーを編集" : "メンバーを追加",
+  [{ key: "name", label: "名前", req: 1 }, { key: "role", label: "役職", ph: "例:書記" }, { key: "grade", label: "学年", ph: "例:2" }, { key: "className", label: "クラス", ph: "例:2年B組" }],
+  m || {}, (d) => { if (m) Object.assign(m, d); else db.members.push({ id: uid(), ...d }); save(); },
+  m && (() => { db.members = db.members.filter((x) => x.id !== m.id); db.attendance = db.attendance.filter((a) => a.memberId !== m.id); save(); location.hash = "#/attendance"; }));
+
+const meetingForm = (m) => openForm(m ? "全体会を編集" : "全体会を追加",
+  [{ key: "title", label: "タイトル", req: 1, ph: "例:第12回 生徒会全体会" }, { key: "date", label: "日付", type: "date", req: 1 }, { key: "startTime", label: "開始時刻", type: "time" }, { key: "endTime", label: "終了時刻", type: "time" }, { key: "location", label: "場所" }, { key: "agenda", label: "議題(1行に1つ)", type: "textarea" }],
+  m || {}, (d) => { if (m) Object.assign(m, d); else db.meetings.push({ id: uid(), ...d }); save(); },
+  m && (() => { db.meetings = db.meetings.filter((x) => x.id !== m.id); db.attendance = db.attendance.filter((a) => a.meetingId !== m.id); db.tasks.forEach((t) => { if (t.meetingId === m.id) t.meetingId = ""; }); save(); location.hash = "#/meetings"; }));
+
+const taskForm = (t) => openForm(t ? "仕事を編集" : "新しい仕事",
+  [{ key: "title", label: "タイトル", req: 1 }, { key: "description", label: "説明", type: "textarea" },
+   { key: "memberId", label: "担当者", type: "select", options: opt(db.members, (x) => x.name) },
+   { key: "meetingId", label: "決まった全体会", type: "select", options: opt(sortedMeetings(), (x) => x.title) },
+   { key: "dueDate", label: "期限", type: "date" }, { key: "status", label: "状態", type: "select", options: TSTAT.map((s) => [s, s]) }],
+  t || { status: "未着手" }, (d) => { if (t) Object.assign(t, d); else db.tasks.push({ id: uid(), ...d }); save(); },
+  t && (() => { db.tasks = db.tasks.filter((x) => x.id !== t.id); save(); location.hash = "#/tasks"; }));
+
+const resForm = (r) => openForm(r ? "資料を編集" : "資料を追加",
+  [{ key: "title", label: "名前", req: 1 }, { key: "kind", label: "種類", type: "select", options: KINDS.map((k) => [k, k]) },
+   { key: "url", label: "リンク(URL)", type: "url", req: 1, ph: "https://docs.google.com/..." }, { key: "description", label: "内容", type: "textarea" },
+   { key: "ownerId", label: "管理者", type: "select", options: opt(db.members, (x) => x.name) }],
+  r || { kind: KINDS[0] }, (d) => { d.updatedAt = TODAY; if (r) Object.assign(r, d); else db.resources.push({ id: uid(), ...d }); save(); },
+  r && (() => { db.resources = db.resources.filter((x) => x.id !== r.id); save(); }));
+
+/* ===== ページ ===== */
+let curMeeting = null, calSel = null, kindFilter = "all", query = "";
+
+function pageHome() {
+  const m = nextMeeting();
+  const open = db.tasks.filter((t) => t.status !== "完了").sort((a, b) => (a.dueDate || "9").localeCompare(b.dueDate || "9"));
+  let hero = empty("次の全体会はまだありません。「予定」から追加してください。");
+  if (m) {
+    const rec = db.attendance.filter((a) => a.meetingId === m.id && a.status !== "未記録").length, tot = db.members.length;
+    hero = `<div class="card hero"><div class="sub">次回の全体会</div><h1 style="margin:4px 0 12px">${h(m.title)}</h1>
+      <div>📅 ${fmt(m.date)} ${h(m.startTime)}〜${h(m.endTime)}</div><div>📍 ${h(m.location)}</div>
+      <h2 style="font-size:14px">議題</h2><div class="sub" style="white-space:pre-line">${h(m.agenda)}</div>
+      <p style="margin:16px 0 6px">出席記録 ${rec} / ${tot}人</p><div class="bar"><i style="width:${Math.round(rec / Math.max(tot, 1) * 100)}%"></i></div></div>`;
+  }
+  const rows = open.map((t) => { const o = byId("members", t.memberId);
+    return `<a class="row" href="#/tasks/${t.id}"><div class="av">${ini(o?.name)}</div><div class="grow"><div class="t">${h(t.title)}</div><div class="sub">${h(o?.name || "担当未定")} · 期限 ${fmt(t.dueDate)}</div></div>${badge(t.status)}</a>`; }).join("");
+  return head("ホーム") + hero + `<h2>期限が近い仕事</h2>` + (rows ? `<div class="list">${rows}</div>` : empty("未完了の仕事はありません"));
+}
+
+function pageAttendance() {
+  if (!byId("meetings", curMeeting)) curMeeting = nextMeeting()?.id || "";
+  const m = byId("meetings", curMeeting);
+  const st = (mid) => db.attendance.find((a) => a.meetingId === curMeeting && a.memberId === mid)?.status || "未記録";
+  const cnt = (s) => db.members.filter((x) => st(x.id) === s).length;
+  const sel = `<select id="mSel">${sortedMeetings().reverse().map((x) => `<option value="${x.id}" ${x.id === curMeeting ? "selected" : ""}>${x.date} ${h(x.title)}</option>`).join("")}</select>`;
+  const rows = db.members.map((x) => { const s = st(x.id);
+    return `<div class="row" style="${s === "未記録" ? "background:var(--accent-soft)" : ""}"><div class="av">${ini(x.name)}</div>
+      <a class="grow" href="#/members/${x.id}" style="color:inherit;text-decoration:none"><div class="t">${h(x.name)}</div><div class="sub">${h(x.role)} · ${h(x.className)}</div></a>
+      <div class="seg">${STATUSES.map((v) => `<button class="btn sm ${s === v ? "p" : "t"}" data-act="att" data-m="${x.id}" data-s="${v}">${v}</button>`).join("")}</div></div>`; }).join("");
+  return head("出席", `<button class="btn" data-act="new-member">メンバー追加</button>`) +
+    (db.meetings.length === 0 ? empty("先に「予定」で全体会を追加してください") :
+    `<div class="filters">${sel}<span class="sub" style="align-self:center">${m ? h(m.startTime) + "–" + h(m.endTime) + " · " + h(m.location) : ""}</span></div>
+    <div class="card stats">${["出席", "遅刻", "欠席", "未記録"].map((k) => `<div><span class="sub">${k}</span><b>${cnt(k)}</b></div>`).join("")}</div><div style="height:16px"></div>` +
+    (rows ? `<div class="list">${rows}</div>` : empty("メンバーを追加すると出席を記録できます")));
+}
+
+function pageTasks() {
+  const cols = TSTAT.map((s) => {
+    const items = db.tasks.filter((t) => t.status === s).map((t) => { const o = byId("members", t.memberId), mt = byId("meetings", t.meetingId), late = s !== "完了" && t.dueDate && t.dueDate < TODAY;
+      return `<a class="tk" href="#/tasks/${t.id}"><div class="t" style="font-weight:500">${h(t.title)}</div><div class="sub">${h(o?.name || "未定")}${mt ? " · " + fmt(mt.date) + "の全体会" : ""}</div>
+        <div style="margin-top:6px"><span class="badge ${late ? "b-err" : ""}">期限 ${fmt(t.dueDate)}${late ? " 超過" : ""}</span></div></a>`; }).join("");
+    return `<div class="col"><h3>${s}</h3>${items}</div>`; }).join("");
+  return head("仕事", `<button class="btn p" data-act="new-task">新規の仕事</button>`) + `<div class="board">${cols}</div>`;
+}
+
+function pageMeetings() {
+  const s = sortedMeetings(), up = nextMeeting();
+  if (!s.length) return head("予定", `<button class="btn p" data-act="new-meeting">新規全体会</button>`) + empty("全体会がまだありません");
+  if (!byId("meetings", calSel)) calSel = up.id;
+  const sel = byId("meetings", calSel), [y, mo] = sel.date.split("-").map(Number);
+  const days = new Date(y, mo, 0).getDate(), first = new Date(y, mo - 1, 1).getDay(), pre = `${y}-${String(mo).padStart(2, "0")}`;
+  let cells = WD.map((w) => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first);
+  for (let d = 1; d <= days; d++) { const iso = `${pre}-${String(d).padStart(2, "0")}`, hit = s.find((x) => x.date === iso);
+    cells += hit ? `<button class="hit ${hit.id === sel.id ? "sel" : ""}" data-act="cal" data-id="${hit.id}"><span class="${iso === TODAY ? "today" : ""}">${d}</span><i class="dot"></i></button>`
+      : `<button disabled><span class="${iso === TODAY ? "today" : ""}">${d}</span></button>`; }
+  const list = s.map((x) => `<a class="row" href="#/meetings/${x.id}"><div class="grow"><div class="t">${h(x.title)}</div><div class="sub">${fmt(x.date)} ${h(x.startTime)} · ${h(x.location)}</div></div>${x.date === TODAY ? badge("今日").replace('class="badge', 'class="badge b-info') : x.id === up.id && x.date > TODAY ? '<span class="badge b-info">次回</span>' : ""}</a>`).join("");
+  return head("予定", `<button class="btn p" data-act="new-meeting">新規全体会</button>`) +
+    `<h2>${y}年${mo}月</h2><div class="card" style="padding:0;overflow:hidden"><div class="cal">${cells}</div></div>
+    <div class="head" style="margin-top:20px"><h2 style="margin:0">${fmt(sel.date)}の全体会</h2><a class="btn sm" href="#/meetings/${sel.id}" style="text-decoration:none">詳細</a></div>
+    <div class="card"><dl class="dl"><dt>時間</dt><dd>${h(sel.startTime)} – ${h(sel.endTime)}</dd><dt>場所</dt><dd>${h(sel.location)}</dd><dt>議題</dt><dd style="white-space:pre-line">${h(sel.agenda)}</dd></dl></div>
+    <h2>全体会の一覧</h2><div class="list">${list}</div>`;
+}
+
+function pageMeeting(id) {
+  const m = byId("meetings", id); if (!m) return empty("全体会が見つかりません");
+  const agenda = (m.agenda || "").split("\n").map((x) => x.trim()).filter(Boolean);
+  const att = db.attendance.filter((a) => a.meetingId === id).map((a) => { const x = byId("members", a.memberId); return x ? `<a class="row" href="#/members/${x.id}"><div class="av">${ini(x.name)}</div><div class="grow"><div class="t">${h(x.name)}</div><div class="sub">${h(x.role)} · ${h(x.className)}</div></div>${badge(a.status)}</a>` : ""; }).join("");
+  const tks = db.tasks.filter((t) => t.meetingId === id).map((t) => `<a class="row" href="#/tasks/${t.id}"><div class="grow"><div class="t">${h(t.title)}</div><div class="sub">${h(byId("members", t.memberId)?.name || "担当未定")} · 期限 ${fmt(t.dueDate)}</div></div>${badge(t.status)}</a>`).join("");
+  return head(m.title, `<button class="btn" data-act="edit-meeting" data-id="${id}">編集</button>`, `<a href="#/meetings">予定</a>`) +
+    `<div class="card"><dl class="dl"><dt>日付</dt><dd>${fmt(m.date)} ${h(m.startTime)}–${h(m.endTime)}</dd><dt>場所</dt><dd>${h(m.location)}</dd></dl></div>
+    <h2>議題</h2>${agenda.length ? `<ol>${agenda.map((x) => `<li>${h(x)}</li>`).join("")}</ol>` : '<p class="sub">議題はまだありません</p>'}
+    <h2>出席状況</h2>${att ? `<div class="list">${att}</div>` : '<p class="sub">出席はまだ記録されていません</p>'}
+    <h2>この回で決まった仕事</h2>${tks ? `<div class="list">${tks}</div>` : '<p class="sub">仕事はまだありません</p>'}`;
+}
+
+function pageMember(id) {
+  const m = byId("members", id); if (!m) return empty("メンバーが見つかりません");
+  const hist = db.attendance.filter((a) => a.memberId === id).map((a) => ({ a, mt: byId("meetings", a.meetingId) })).filter((x) => x.mt).sort((p, q) => q.mt.date.localeCompare(p.mt.date))
+    .map(({ a, mt }) => `<a class="row" href="#/meetings/${mt.id}"><div class="grow"><div class="t">${h(mt.title)}</div><div class="sub">${fmt(mt.date)}</div></div>${badge(a.status)}</a>`).join("");
+  const tks = db.tasks.filter((t) => t.memberId === id).map((t) => `<a class="row" href="#/tasks/${t.id}"><div class="grow"><div class="t">${h(t.title)}</div><div class="sub">期限 ${fmt(t.dueDate)}</div></div>${badge(t.status)}</a>`).join("");
+  return head(m.name, `<button class="btn" data-act="edit-member" data-id="${id}">編集</button>`, `<a href="#/attendance">出席</a>`) +
+    `<div class="card"><dl class="dl"><dt>役職</dt><dd>${h(m.role)}</dd><dt>学年</dt><dd>${h(m.grade)}</dd><dt>クラス</dt><dd>${h(m.className)}</dd></dl></div>
+    <h2>出席履歴</h2>${hist ? `<div class="list">${hist}</div>` : '<p class="sub">出席の記録がありません</p>'}
+    <h2>担当の仕事</h2>${tks ? `<div class="list">${tks}</div>` : '<p class="sub">担当の仕事はありません</p>'}`;
+}
+
+function pageTask(id) {
+  const t = byId("tasks", id); if (!t) return empty("仕事が見つかりません");
+  const o = byId("members", t.memberId), mt = byId("meetings", t.meetingId);
+  return head(t.title, `<button class="btn" data-act="edit-task" data-id="${id}">編集</button>`, `<a href="#/tasks">仕事</a>`) +
+    `<div class="card"><div class="head">${badge(t.status)}<select id="tStat" data-id="${id}" style="width:auto">${TSTAT.map((s) => `<option ${s === t.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    <dl class="dl"><dt>担当者</dt><dd>${o ? `<a href="#/members/${o.id}">${h(o.name)}</a>(${h(o.className)})` : "未定"}</dd><dt>期限</dt><dd>${fmt(t.dueDate)}</dd><dt>元の全体会</dt><dd>${mt ? `<a href="#/meetings/${mt.id}">${h(mt.title)}(${mt.date})</a>` : "なし"}</dd></dl></div>
+    <h2>内容</h2><div class="card sub" style="white-space:pre-line">${h(t.description)}</div>`;
+}
+
+function pageResources() {
+  const rows = db.resources.filter((r) => kindFilter === "all" || r.kind === kindFilter).filter((r) => !query || (r.title + r.description).includes(query))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((r) =>
+    `<tr class="click" data-act="edit-res" data-id="${r.id}"><td><b>${h(r.title)}</b></td><td><span class="badge">${h(r.kind)}</span></td><td>${h(r.description)}</td><td>${h(byId("members", r.ownerId)?.name || "未定")}</td><td>${r.updatedAt}</td><td><a href="${h(r.url)}" target="_blank" rel="noreferrer" data-stop="1">開く ↗</a></td></tr>`).join("");
+  return head("資料", `<button class="btn p" data-act="new-res">資料を追加</button>`) +
+    `<div class="filters"><input id="q" type="search" placeholder="資料を検索" value="${h(query)}"><select id="kf"><option value="all">すべての種類</option>${KINDS.map((k) => `<option ${k === kindFilter ? "selected" : ""}>${k}</option>`).join("")}</select></div>
+    ${rows ? `<div class="scroll"><table><thead><tr><th>名前</th><th>種類</th><th>内容</th><th>管理者</th><th>更新日</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : empty("資料がまだありません")}`;
+}
+
+/* ===== ルーター ===== */
+const NAV = [["#/", "ホーム"], ["#/attendance", "出席"], ["#/tasks", "仕事"], ["#/meetings", "予定"], ["#/resources", "資料"]];
+function render() {
+  const p = (location.hash || "#/").split("/").filter(Boolean).slice(1); // "#","x","y" → ["x","y"]
+  const [a, id] = [p[0] || "", p[1]];
+  const base = "#/" + a;
+  document.getElementById("nav").innerHTML = NAV.map(([href, l]) => `<a href="${href}" class="${href === base ? "on" : ""}">${l}</a>`).join("");
+  const app = document.getElementById("app");
+  const pages = { "": pageHome, attendance: pageAttendance, tasks: () => id ? pageTask(id) : pageTasks(), meetings: () => id ? pageMeeting(id) : pageMeetings(), members: () => pageMember(id), resources: pageResources };
+  app.innerHTML = (pages[a] || pageHome)() + `<p class="note">データはこのブラウザの中だけに保存されます。</p>`;
+  const q = document.getElementById("q");
+  if (q) { q.oninput = () => { query = q.value; const pos = q.selectionStart; render(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(pos, pos); }; }
+}
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+
+/* ===== クリック・変更の処理 ===== */
+document.addEventListener("click", (e) => {
+  if (e.target.closest('[data-stop]')) return;
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const { act, id, m, s } = el.dataset;
+  if (act === "att") {
+    let r = db.attendance.find((x) => x.meetingId === curMeeting && x.memberId === m);
+    if (r) r.status = s; else db.attendance.push({ id: uid(), meetingId: curMeeting, memberId: m, status: s, note: "" });
+    save(); render();
+  } else if (act === "cal") { calSel = id; render(); }
+  else if (act === "new-member") memberForm();
+  else if (act === "edit-member") memberForm(byId("members", id));
+  else if (act === "new-meeting") meetingForm();
+  else if (act === "edit-meeting") meetingForm(byId("meetings", id));
+  else if (act === "new-task") taskForm();
+  else if (act === "edit-task") taskForm(byId("tasks", id));
+  else if (act === "new-res") resForm();
+  else if (act === "edit-res") resForm(byId("resources", id));
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "mSel") { curMeeting = e.target.value; render(); }
+  else if (e.target.id === "kf") { kindFilter = e.target.value; render(); }
+  else if (e.target.id === "tStat") { byId("tasks", e.target.dataset.id).status = e.target.value; save(); render(); }
+});
+render();
+</script>
+</body>
+</html>
